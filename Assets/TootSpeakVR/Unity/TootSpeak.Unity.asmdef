@@ -1,0 +1,16 @@
+{
+  "name": "TootSpeak.Unity",
+  "rootNamespace": "TootSpeak.VR.Unity",
+  "references": [
+    "TootSpeak.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
