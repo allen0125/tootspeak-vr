@@ -30,7 +30,7 @@ namespace TootSpeak.VR.Unity.Bootstrap
 
         public void ImportPack(string packPath)
         {
-            string staging = Path.Combine(Application.persistentDataPath, "ImportStaging");
+            string staging = Path.Combine(UnityEngine.Application.persistentDataPath, "ImportStaging");
             var contents = CoursePack.Read(packPath, staging);
             foreach (var entry in contents.Entries)
             {

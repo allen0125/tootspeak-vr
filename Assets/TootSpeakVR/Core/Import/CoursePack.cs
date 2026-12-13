@@ -310,7 +310,7 @@ namespace TootSpeak.Core.Import
                 name = path.Substring(cut + 1);
             }
             WriteAscii(header, 0, 100, name);
-            WriteOctal(header, 100, 8, 0o644);
+            WriteOctal(header, 100, 8, 420); // 0644
             WriteOctal(header, 108, 8, 0);
             WriteOctal(header, 116, 8, 0);
             WriteOctal(header, 124, 12, size);
@@ -331,7 +331,7 @@ namespace TootSpeak.Core.Import
         private static void WriteAscii(byte[] buf, int offset, int length, string value)
         {
             var bytes = Encoding.UTF8.GetBytes(value);
-            Array.Copy(bytes, buf, Math.Min(bytes.Length, length));
+            Array.Copy(bytes, 0, buf, offset, Math.Min(bytes.Length, length));
         }
 
         private static void WriteOctal(byte[] buf, int offset, int length, long value)

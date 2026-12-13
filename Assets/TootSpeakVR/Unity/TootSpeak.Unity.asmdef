@@ -2,7 +2,8 @@
   "name": "TootSpeak.Unity",
   "rootNamespace": "TootSpeak.VR.Unity",
   "references": [
-    "TootSpeak.Core"
+    "TootSpeak.Core",
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

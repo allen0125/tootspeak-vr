@@ -186,7 +186,6 @@ namespace TootSpeak.VR.Unity.Robot
                     browLeftZ = 12f; browRightZ = -4f; finPitch = 8f; lightIntensity = 0.25f;
                     break;
                 case RobotEmotion.Confused:
-                case RobotEmotion.Correcting:
                     browLeftZ = 18f; browRightZ = -18f; finPitch = 14f; finRoll = -8f; lightIntensity = 0.30f;
                     break;
                 case RobotEmotion.Encouraging:

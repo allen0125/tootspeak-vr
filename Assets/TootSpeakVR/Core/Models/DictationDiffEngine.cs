@@ -97,6 +97,21 @@ namespace TootSpeak.Core.Models
             foreach (string expWord in expectedRaw)
             {
                 string expNorm = Normalize(expWord);
+                string expandedExp = ExpandContraction(expNorm);
+                // Voice dictation often expands a contraction into two words ("don't" -> "do not").
+                if (expandedExp.Contains(" ") && tIdx < typedNorms.Count)
+                {
+                    string[] parts = expandedExp.Split(' ');
+                    if (tIdx + parts.Length <= typedNorms.Count &&
+                        string.Join(" ", typedNorms.Skip(tIdx).Take(parts.Length)) == expandedExp)
+                    {
+                        result.Tokens.Add(new DictationToken(DictationTokenKind.Exact, expWord, string.Join(" ", parts)));
+                        scoreSum += 1.0;
+                        tIdx += parts.Length;
+                        continue;
+                    }
+                }
+
                 int? matchedOffset = null;
                 bool isExact = false;
                 int window = Math.Min(3, Math.Max(0, typedNorms.Count - tIdx));
@@ -104,7 +119,8 @@ namespace TootSpeak.Core.Models
                 for (int offset = 0; offset < window; offset++)
                 {
                     string candidate = typedNorms[tIdx + offset];
-                    if (candidate == expNorm || ExpandContraction(candidate) == ExpandContraction(expNorm))
+                    if (candidate == expNorm || candidate.Replace("'", "") == expNorm.Replace("'", "")
+                        || ExpandContraction(candidate) == ExpandContraction(expNorm))
                     {
                         matchedOffset = offset;
                         isExact = true;

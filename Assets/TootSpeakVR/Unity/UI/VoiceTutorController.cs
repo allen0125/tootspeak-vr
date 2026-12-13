@@ -40,7 +40,7 @@ namespace TootSpeak.VR.Unity.UI
             _player = gameObject.AddComponent<PcmAudioPlayer>();
             _mic = gameObject.AddComponent<MicrophoneCapture>();
 
-            _panel.LiveVoiceToggled += _ => _ = ToggleLiveAsync();
+            _panel.LiveVoiceToggled += on => { _ = ToggleLiveAsync(); };
             _panel.StageChanged += OnStageChanged;
             _panel.SentenceNavigation += OnSentenceNavigation;
             _panel.RealtimeSettingsSaved += ApplySettingsToRobot;
@@ -118,7 +118,7 @@ namespace TootSpeak.VR.Unity.UI
                 _session?.Dispose();
                 _session = new RealtimeVoiceSession();
                 _session.EventReceived += (_, e) => { lock (_mainThreadEvents) _mainThreadEvents.Enqueue(e); };
-                string instructions = RealtimeVoiceConfig.BuildTutorInstructions(_stage, _lesson, _focusedSentence);
+                string instructions = Config.BuildTutorInstructions(_stage, _lesson, _focusedSentence);
                 await _session.ConnectAsync(Config, instructions);
                 _mic.StartCapture(Config.InputSampleRate);
             }

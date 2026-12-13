@@ -37,7 +37,8 @@ namespace TootSpeak.Tests
             Assert.AreEqual("A Rainy Morning", parsed.Title);
             Assert.AreEqual(3, parsed.Lines.Count);
             Assert.AreEqual("The rain stopped.", parsed.Lines[0].Text);
-            Assert.AreEqual(10.0, parsed.Lines[1].Time);
+            Assert.AreEqual(4.5, parsed.Lines[1].Time);
+            Assert.AreEqual(10.0, parsed.Lines[2].Time);
         }
 
         [Test]
